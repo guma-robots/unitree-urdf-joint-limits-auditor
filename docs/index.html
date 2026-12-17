@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unitree URDF Joint Limits &amp; Inertia Auditor — GUMA Robots</title>
+  <meta name="description" content="Zero-dependency Python static URDF joint limit, Sylvester 3x3 inertia tensor, collision primitive, and kinematic tree auditor for Unitree Go2, G1, R1, B2, and H2 robots." />
+  <style>
+    :root { --bg: #0b1120; --card: #111a2e; --ink: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e; --border: #1e293b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(56,189,248,0.14); color: var(--accent); font-size: 13px; font-weight: 600; }
+    h1 { font-size: 2rem; margin: 14px 0 12px; }
+    p.lead { color: var(--muted); font-size: 1.06rem; margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin: 24px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .card h2 { margin: 0 0 8px; font-size: 1.05rem; color: var(--accent); }
+    pre { background: #060a14; border: 1px solid var(--border); border-radius: 10px; padding: 16px; overflow-x: auto; font-size: 0.9rem; color: #cbd5e1; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .btn { padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); font-weight: 600; }
+    .btn.primary { background: var(--accent); color: #06121e; border-color: var(--accent); }
+    footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="badge">MIT Open Source · Python 3.9+ Stdlib Only · 12/12 Tests</span>
+    <h1>Unitree URDF Joint Limits &amp; Inertia Auditor</h1>
+    <p class="lead">
+      Static URDF linter for Unitree Go2, G1, R1, B2, and H2 simulation workflows in Isaac Lab, MuJoCo, Pinocchio, and ROS 2.
+      Fail closed on missing or inverted joint bounds, non-positive-definite 3x3 inertia matrices, triangle-inequality violations, degenerate collision shapes, and disconnected kinematic trees.
+    </p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Sylvester 3x3 Inertia Check</h2>
+        <p>Verifies positive diagonal moments, positive 2x2 and 3x3 principal minors, rigid-body triangle inequality, and finite non-negative link mass.</p>
+      </section>
+      <section class="card">
+        <h2>Actuator Limit Bounds</h2>
+        <p>Ensures every revolute and prismatic joint declares finite lower &lt; upper ranges plus strictly positive effort and velocity ceilings.</p>
+      </section>
+      <section class="card">
+        <h2>Topology &amp; Collision Hygiene</h2>
+        <p>Detects duplicate names, self-loops, multi-parent cycles, disconnected roots, and degenerate box, cylinder, or sphere primitives.</p>
+      </section>
+    </div>
+
+    <pre><code>git clone https://github.com/guma-robots/unitree-urdf-joint-limits-auditor.git
+cd unitree-urdf-joint-limits-auditor
+PYTHONPATH=src python -m unitree_urdf_auditor.cli demo
+PYTHONPATH=src python -m unitree_urdf_auditor.cli audit --input examples/g1_leg_healthy.urdf
+PYTHONPATH=src python -B -m unittest discover -s tests -v</code></pre>
+
+    <div class="links">
+      <a class="btn primary" href="https://github.com/guma-robots/unitree-urdf-joint-limits-auditor">View Source on GitHub</a>
+      <a class="btn" href="https://www.lllrobots.com/studio-demo/">Robots Studio Demo</a>
+      <a class="btn" href="https://www.lllrobots.com/motion-demo/">Motion Studio Demo</a>
+      <a class="btn" href="https://www.lllrobots.com/daq-demo/">DAQ Center Demo</a>
+      <a class="btn" href="https://goomrobot.com/">GUMA Robots</a>
+      <a class="btn" href="https://robsbao.com/">JiFuBao (robsbao.com)</a>
+    </div>
+
+    <footer>
+      Maintained by GUMA Robots Engineering (Shanghai GUMA Robots Co., Ltd. &amp; Guangzhou Xiawa Technology Co., Ltd.) ·
+      <a href="mailto:hi@lllrobots.com">hi@lllrobots.com</a> · <a href="mailto:hello@info.robotandpet.com">hello@info.robotandpet.com</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unitree-urdf-auditor"
+version = "1.0.0"
+description = "Zero-dependency Python CLI statically auditing Unitree Go2, R1, G1, B2 & H2 URDF files for joint limits, Sylvester 3x3 inertia positive-definiteness, collision hulls & tree naming before Isaac Lab / MuJoCo / Pinocchio import."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "GUMA Robots Engineering", email = "opensource@lllrobots.com"}
+]
+keywords = ["unitree", "urdf", "isaac-lab", "mujoco", "pinocchio", "robotics-simulation", "humanoid-robotics", "inertia", "sim2real"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/guma-robots/unitree-urdf-joint-limits-auditor"
+Documentation = "https://guma-robots.github.io/unitree-urdf-joint-limits-auditor/"
+Issues = "https://github.com/guma-robots/unitree-urdf-joint-limits-auditor/issues"
+
+[project.scripts]
+unitree-urdf-audit = "unitree_urdf_auditor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
